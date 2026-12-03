@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Arne Magnusson — Personal Journal</title>
+<style>
+  :root {
+    --paper: #e8ddbd;
+    --paper-light: #f0e7ce;
+    --ink: #29271f;
+    --muted-ink: #625b49;
+    --rule: rgba(92, 78, 54, .22);
+    --red: #8c342b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 42px 18px 70px;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(124, 101, 62, .16), transparent 34%),
+      radial-gradient(ellipse at 85% 75%, rgba(84, 66, 39, .15), transparent 32%),
+      #292a25;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .journal {
+    position: relative;
+    width: min(900px, 100%);
+    margin: 0 auto;
+    padding: 62px clamp(28px, 7vw, 76px) 72px clamp(56px, 9vw, 104px);
+    overflow: hidden;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgba(112, 100, 75, .13) 32px,
+        transparent 33px
+      ),
+      linear-gradient(105deg, rgba(255,255,255,.18), transparent 24%, rgba(91,70,38,.05) 100%),
+      var(--paper);
+    box-shadow: 0 22px 55px rgba(0,0,0,.48), inset 0 0 35px rgba(91,70,38,.15);
+    border: 1px solid rgba(30,25,16,.55);
+    transform: rotate(-.25deg);
+  }
+
+  .journal::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 25px;
+    width: 2px;
+    background: rgba(143, 57, 47, .48);
+    box-shadow: 1px 0 rgba(255,255,255,.28);
+  }
+
+  .journal::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 15px;
+    background: linear-gradient(90deg, rgba(43,34,20,.20), rgba(255,255,255,.10), transparent);
+    pointer-events: none;
+  }
+
+  .holes {
+    position: absolute;
+    top: 75px;
+    left: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 150px;
+  }
+
+  .holes span {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #35342e;
+    box-shadow: inset 2px 2px 4px rgba(0,0,0,.7), 1px 1px 1px rgba(255,255,255,.3);
+  }
+
+  header {
+    padding-bottom: 24px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgba(77,65,43,.48);
+    text-align: center;
+  }
+
+  .classification {
+    color: var(--red);
+    font: bold 11px/1.4 "Courier New", monospace;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 12px 0 5px;
+    font-size: clamp(25px, 4vw, 37px);
+    font-weight: normal;
+    letter-spacing: .035em;
+  }
+
+  .subtitle {
+    color: var(--muted-ink);
+    font: 12px "Courier New", monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .date-card {
+    margin: 34px 0 24px;
+    padding: 13px 16px 12px;
+    border: 1px solid rgba(84,70,46,.55);
+    background: rgba(255,255,255,.16);
+    box-shadow: 2px 3px 0 rgba(74,60,37,.10);
+  }
+
+  .date {
+    font: bold 13px/1.7 "Courier New", monospace;
+    letter-spacing: .015em;
+  }
+
+  .focus {
+    margin-top: 5px;
+    color: var(--red);
+    font-size: 17px;
+    font-weight: bold;
+  }
+
+  h2 {
+    margin: 28px 0 13px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--rule);
+    font: bold 15px "Courier New", monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 2px;
+    font: 14px/1.9 "Courier New", monospace;
+  }
+
+  .task-list li { white-space: pre-wrap; }
+  .checked { color: #334b35; }
+  .unchecked { color: var(--muted-ink); }
+
+  .entry {
+    position: relative;
+    margin: 0 0 23px;
+    padding: 0 0 3px;
+    font-size: 16px;
+    line-height: 1.72;
+    white-space: pre-line;
+  }
+
+  .entry time {
+    display: inline-block;
+    margin-right: 5px;
+    color: #463c2b;
+    font: bold 13px "Courier New", monospace;
+  }
+
+  .entry-title {
+    display: block;
+    margin: 0 0 7px;
+    color: #463c2b;
+    font: bold 14px "Courier New", monospace;
+    letter-spacing: .025em;
+  }
+
+  .section-break {
+    margin: 38px 0 28px;
+    border: 0;
+    border-top: 1px dashed rgba(83,70,47,.48);
+  }
+
+  .work-in-progress {
+    margin-top: 45px;
+    color: var(--red);
+    text-align: right;
+    font: bold 14px "Courier New", monospace;
+    letter-spacing: .12em;
+  }
+
+  .footer {
+    margin-top: 38px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    color: rgba(65,56,40,.72);
+    text-align: center;
+    font: 10px "Courier New", monospace;
+    letter-spacing: .16em;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 14px 7px 30px; }
+    .journal {
+      padding: 38px 20px 48px 43px;
+      background:
+        repeating-linear-gradient(to bottom, transparent 0, transparent 30px, rgba(112,100,75,.12) 31px, transparent 32px),
+        var(--paper);
+    }
+    .journal::before { left: 18px; }
+    .holes { left: 3px; top: 50px; gap: 115px; }
+    .holes span { width: 10px; height: 10px; }
+    .entry { font-size: 15px; }
+  }
+
+  @media print {
+    body { padding: 0; background: white; }
+    .journal {
+      width: 100%;
+      margin: 0;
+      box-shadow: none;
+      transform: none;
+      border: 0;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="journal">
+  <div class="holes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <header>
+    <div class="classification">Black Mesa Research Facility · Personal Record</div>
+    <h1>Dr. Arne Magnusson</h1>
+    <div class="subtitle">Private Journal · May 2003</div>
+  </header>
+
+  <section class="date-card">
+    <div class="date">Date: Friday, May 16, 2003 | Time: 06:32 AM</div>
+    <div class="focus">Main Focus: Today's Casserole</div>
+  </section>
+
+  <h2>1. Tasks</h2>
+  <ul class="task-list">
+    <li class="checked">[x] Ready the Test Chamber</li>
+    <li class="checked">[x] Monitor the System</li>
+  </ul>
+
+  <h2>2. Notes</h2>
+
+  <p class="entry"><time>06:32</time> — Arrived at BMRF. Another miserable day in this outdated establishment. Why is it even open at this point? The competition between this facility and Aperture Science is complete idiocy.</p>
+
+  <p class="entry"><time>06:36</time> — Met Kleiner in the breakroom. Joyous as ever. I do not know how he manages to remain clinically sane in this hellhole of a facility, though I suppose that is his sole redeeming quality. Still no sign of Freeman—running late, as always.</p>
+
+  <p class="entry"><time>08:49</time> — Freeman has demonstrated a catastrophic lack of basic culinary comprehension. That imbecile blew up my microwaved casserole! I will be sure to confront him about this once the morning session concludes.</p>
+
+  <p class="entry"><time>08:54</time> — The test in Sector C is about to commence. Out of the entire Anomalous Materials roster, they chose that microwave-destroying fool to push the sample into the beam. Hopefully, the experiment proceeds without incident. I would rather not deal with another bureaucratic headache today.</p>
+
+  <hr class="section-break">
+
+  <section class="date-card">
+    <div class="date">Date: Friday, May 16, 2003 | Time: 09:02 AM</div>
+    <div class="focus">Main Focus: System Malfunctions</div>
+  </section>
+
+  <h2>1. Tasks</h2>
+  <ul class="task-list">
+    <li class="checked">[x] Ready the Test Chamber</li>
+    <li class="unchecked">[ ] Monitor the System (ABORTED)</li>
+  </ul>
+
+  <h2>2. Notes</h2>
+
+  <p class="entry"><time>08:58</time> — Something is going terribly wrong with the sector's power grid. I also heard through the intercoms that Calhoun is having issues with the Area 3 security doors—the system is completely failing to read his ID badge.</p>
+
+  <p class="entry"><time>09:02</time> — What in God's name is happening down there?! A secondary relay terminal in my lab just exploded! What is the Anomalous Materials team thinking? I do not even have active clearance to override their controls. Dr. Cross and Dr. Green are still down in the lower levels running diagnostics on the Anti-Mass Spectrometer—if they do not stabilize the delivery system immediately, this entire sector is going to tear itself apart!</p>
+
+  <p class="entry"><time>09:10</time> — I heard a scientist say that the military is officially involved. Specifically the 'Hazardous Environment Containment Unit'. Also, the announcement system is now officially under.. 
+military control?</p>
+
+  <p class="entry"><time>09:17</time> — I have encountered the corpse of a security guard. Not much to say except its quite a disturbing sight..
+This has officially gone to something considerably more sinister—and considerably more concerning.
+I have gotten no word from Eli nor Kleiner.
+Leaving that, I should focus on my own survival..
+Who the hell is responsible for such mess?
+Ill try to update this journal relatively fast to keep track...</p>
+
+  <p class="entry"><time>09:23</time> — There was a unfamiliar creature. I fortunately got inside a room before it could find me.
+For it's appearance..
+a hunched, bipedal creature roughly human height with mottled green-brown skin.
+It also had a large central eye
+I think these are the creatures from that 'XEN' border world..
+I am starting to suspect this is a consequence of the 'Anti-Mass Spectrometer experiment' because these creatures are for sure 'extraterrestrial'.
+Fascinating yet terrifying</p>
+
+  <p class="entry"><span class="entry-title">09:34 — Locating a Colleague</span>Well... at least, trying to. After seeing a dead security guard, my hopes aren't exactly as high as they were yesterday.
+I've stopped adding additional information such as tasks and scheduled activities because, well... my current mission is survival.
+Leaving those concerns aside, locating a colleague is becoming critical. I am not entirely sure how to approach a situation that science itself cannot seem to explain... for now, at least.</p>
+
+  <p class="entry"><span class="entry-title">09:43 — Failure to Find a Colleague</span>I have essentially failed in locating a scientist. Hell, even a security guard would have been comforting.
+Yet, no one is here. Either they're dead or... well, there really isn't another possibility.
+I noticed bullet wounds on some of them. Wait. Bullet holes...?
+The only people here who are authorized to carry firearms are security personnel...
+Unless...
+Is the Hazardous Environment Containment Unit attempting to eliminate every witness?
+For now I have no evidence. Nevertheless, I cannot deny that paranoia is beginning to get the better of me.</p>
+
+  <p class="entry"><span class="entry-title">09:58 — 'Yore dead freeman'?</span>Why is DR. Gordon Freeman someone's target? there is a peculiar writing on one of the walls that are targeting DR. Freeman? Is he involved in this debacle directly?
+I can't identify who is targeting Freeman currently.
+But this grammar is peculiar, because I don't suppose those new creatures can write. and everyone who is employed in this facility is decently educated. So the HECU is a culprit..
+Though I suppose it could be some scared scientist in a hurry.</p>
+
+  <p class="entry"><span class="entry-title">10:12 — ID Pass Has Stopped Working</span>My identification pass has stopped working.
+This is particularly catastrophic under the current circumstances. Access to restricted areas is becoming increasingly necessary, and the facility's security systems appear to be deteriorating by the minute.
+I suppose I could take the identification pass of a deceased scientist as a temporary replacement.
+I don't have a particularly strict moral code. If my life is on the line, I see little reason to concern myself with formalities.</p>
+
+  <p class="entry"><span class="entry-title">10:18 — ID Pass acquired</span>I have acquired a scientist's identification pass. Rather disturbingly, it belonged to Dr. Harold, an associate of Dr. Rosenberg.
+I remember the name, although I cannot recall the last time I encountered the man himself.
+His body is covered in bullet wounds. It's the damn bullet wounds again.
+Its raising my questions about the HECU once again.
+Anyway, that's the least of my concerns. This ID will suffice for now.</p>
+
+  <p class="entry"><span class="entry-title">10:23 — New Information.</span>Apparently, I was RIGHT! (As I should be)
+A portal has opened to another dimension, and these creatures are emerging out of portals!
+and the idea of the totally bright team of black mesa is to launch a rocket into the portal to shut it down,
+I personally think it may work. And that's a large 'may' mostly because of two things..
+First is that I do not trust those maniacs enough that they are capable of stopping an extraterrestrial incursion,
+And the second is that this is the first time we are facing such a racket..</p>
+
+  <p class="entry"><span class="entry-title">10:56 — The same old.</span>This is a big time skip, I know
+Because what else is there to even record? Same old bodies, some old corpse of weird creatures which are dead while latching onto heads of scientists, Its all a terrifying sight but there is nothing new to record... Well yet.. I still haven't discovered Dr. Freeman's situation..</p>
+
+  <p class="entry"><span class="entry-title">11:06 — The Surface</span>Just as I say nothing eventful happens life decides to trip me on my face yet again.
+It seems that the surface is a pure hellscape and the military is now fighting the extraterrestrial
+creatures! 
+Just what in the world is happening at the Black Mesa Research Facility today?! 
+and i have also been notified by a barely living scientist that there is a person in a Hazardous Environment Suit out there!.. Wait.. A HEV suit? Wasn't freeman also wearing a HEV suit in the test chamber?
+and as i am slowly approaching the surface I'm seeing more and more scientists who have bullet holes and wounds in them. my suspicion is rising about the military.</p>
+
+  <div class="work-in-progress">— (WORK IN PROGRESS) —</div>
+  <div class="footer">END OF CURRENT RECORD · BLACK MESA RESEARCH FACILITY</div>
+</main>
+</body>
+</html>
